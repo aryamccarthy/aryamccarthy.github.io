@@ -84,3 +84,47 @@ code, kbd, pre, samp, .highlight pre, .gist .gist-file { font-family: var(--font
 }
 
   @media (max-width: 38em) { .pub-year-block { grid-template-columns: 1fr; } }
+
+/* Inline tooltips (e.g. Erdős path) */
+.tooltip {
+  position: relative;
+  border-bottom: 1px dotted #999;
+  cursor: help;
+}
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 20rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 4px;
+  background: #202124;
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+.tooltip:hover::after,
+.tooltip:focus::after {
+  opacity: 1;
+}
+@media (max-width: 47.99em) {
+  .tooltip::after {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1.25rem;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+}
