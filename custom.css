@@ -57,9 +57,15 @@ code, kbd, pre, samp, .highlight pre, .gist .gist-file { font-family: var(--font
 @media (min-width: 64em) {
   .content { margin-left: max(22rem, calc(18rem + (100vw - 18rem - 38rem) / 2)); }
 }
-/* Very wide screens: scale everything up a step so the page fills the space */
+/* Base type scale: tame Poole/Hyde's 20px jump for DM Sans's tall x-height */
+@media (min-width: 38em) {
+  html { font-size: 16px; }
+}
+@media (min-width: 58em) {
+  html { font-size: 17px; }
+}
 @media (min-width: 100em) {
-  html { font-size: 22px; }
+  html { font-size: 18px; }
 }
 /* Sidebar: anchor the photo and name near the top and scroll if taller than the viewport */
 @media (min-width: 48em) {
@@ -67,7 +73,7 @@ code, kbd, pre, samp, .highlight pre, .gist .gist-file { font-family: var(--font
   .sidebar-sticky { position: static; }
 }
 /* Short desktop windows (e.g. MacBook Air): tighten sidebar so links fit without scrolling */
-@media (min-width: 48em) and (max-height: 980px) {
+@media (min-width: 48em) and (max-height: 820px) {
   .sidebar { padding-top: 1.5rem; padding-bottom: 1.5rem; }
   .sidebar-about img { width: clamp(96px, 22vh, 176px); height: clamp(96px, 22vh, 176px); object-fit: cover; margin-bottom: 0.75rem; }
   .sidebar-about .site-title { font-size: 2.4rem; line-height: 1.15; }
