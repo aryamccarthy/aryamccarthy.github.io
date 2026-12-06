@@ -15,14 +15,14 @@ To help our models out, we want to make the source text more similar to the targ
 
 Shearing et al.'s innovation is the inclusion of **morphological glosses**, which makes dictionaries more useful. Dictionaries often list only a principal form for a set of words: "run" but not "running" or "ran". The authors' glossing process creates in-place translations of "running" and "ran" from the one for "run" and knowledge about verb tense.
 
-The morphological glosses work into a four-stage pipeline that creates an out-of-order English (English-prime; \\(E'\\)) from the foreign source text. For each foreign word, do the following:
+The morphological glosses work into a four-stage pipeline that creates an out-of-order English (English-prime; \\(E^\prime\\)) from the foreign source text. For each foreign word, do the following:
 
 1. Analyze the word to get a lemma and morphological tag: *comprábamos* → *comprar*, `V;1;PL;PST;IPFV`
 2. Look up the lemma in a lemma-to-lemma dictionary: *comprar* → *buy*
 3. Convert the morphological features into a morphological gloss: `V;1;PL;PST;IPFV` → ‘(we) were `VBG`.’
 4. Replace the placeholder (VBG) with the corresponding form of the English lemma: ‘(we) were `VBG`’ + `buy` → ‘(we) were buying’
 
-At the end, you get `comprábamos` → ‘(we) were buying’, which the authors stick into a phrase-based translation model, turning \\(E'\\) into \\(E\\).
+At the end, you get `comprábamos` → ‘(we) were buying’, which the authors stick into a phrase-based translation model, turning \\(E^\prime\\) into \\(E\\).
 
 **Little details:**
 
