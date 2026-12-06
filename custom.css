@@ -6,42 +6,44 @@
   --font-mono: "DM Mono", Menlo, Monaco, monospace;
 }
 html, body, .pagination { font-family: var(--font-sans); }
-body { color: #202124; line-height: 1.6; }
-strong { font-weight: 500; color: #202124; }
-h1, h2, h3, .sidebar-about .site-title {      font-family: var(--font-sans);
-  font-weight: 400; /* DM Serif Display ships one weight; avoid faux bold. */
-}
+body { color: #444; line-height: 1.6; }
+strong { font-weight: 600; color: #202124; }
 h1, .sidebar-about .site-title {
   font-family: var(--font-serif);
+  font-weight: 400; /* DM Serif Display ships one weight; avoid faux bold. */
 }
-h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.025em; color: #3c4043; }
-h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; margin-top: 2rem; color: #202124; }
-h3 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; margin-top: 1.5rem; color: #202124; }
-h4, h5, h6 {
+h2, h3, h4, h5, h6 {
   font-family: var(--font-sans);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
+  font-weight: 600;
   color: #202124;
 }
+h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.025em; color: #202124; }
+h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; margin-top: 2rem; }
+h3 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; margin-top: 1.5rem; }
+h4, h5, h6 { line-height: 1.4; letter-spacing: 0.01em; }
 h4 { font-size: 1rem; }
 h5, h6 { font-size: 0.9rem; }
-.sidebar-about .site-title { color: #fff; margin: 0 0 .5rem; font-size: 3.25rem; line-height: 1.1; letter-spacing: -0.02em; }    .serif-text { font-family: var(--font-serif-text); }
-.heading-link { color: inherit; text-decoration: none; }
-.heading-link:hover { text-decoration: none; }
+.sidebar-about .site-title { color: #fff; margin: 0 0 .5rem; font-size: 3.25rem; line-height: 1.1; letter-spacing: -0.02em; }
+.serif-text { font-family: var(--font-serif-text); }
+.heading-link, .page a.heading-link { color: inherit; text-decoration: none; }
+.heading-link:hover, .page a.heading-link:hover { text-decoration: none; }
 .heading-link:hover::after { content: " #"; opacity: 0.4; }
 code, kbd, pre, samp, .highlight pre, .gist .gist-file { font-family: var(--font-mono) !important; }
 @media (max-width: 47.99em) {
   .sidebar-about img { width: 120px; height: 120px; object-fit: cover; margin: 0 auto 1rem; }
+  .sidebar-links { justify-content: center; }
 }
 .blog-list { list-style: none; padding-left: 0; margin-top: 0.25rem; }
 .blog-list li { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 0.35rem; }
-.blog-date { flex: 0 0 4rem; font-family: var(--font-mono); font-size: 0.8rem; color: #5f6368; font-variant-numeric: tabular-nums; }    /* Publications */
+.blog-date { flex: 0 0 4rem; font-family: var(--font-mono); font-size: 0.8rem; color: #5f6368; font-variant-numeric: tabular-nums; }
+/* Publications */
 .pub { margin-bottom: 1.1rem; }
-.pub-title { color: #202124; font-weight: 500; text-decoration: none; }    .pub-title:hover { color: #a41034; text-decoration: underline; }
+.pub-title, .page a.pub-title { color: #202124; font-weight: 600; text-decoration: none; }
+.pub-title:hover, .page a.pub-title:hover { color: #a41034; text-decoration: underline; }
 .pub-meta { font-size: 0.85rem; color: #5f6368; margin-top: 0.15rem; }
-.pub-meta strong { color: #202124; font-weight: 500; }
-.pub-tldr { font-size: 0.85rem; color: #3c4043; margin-top: 0.2rem; }    .pub-note { font-weight: 600; color: #a41034; }
+.pub-meta strong { color: #202124; font-weight: 600; }
+.pub-tldr { font-size: 0.85rem; color: #444; margin-top: 0.2rem; }
+.pub-note { font-weight: 600; color: #a41034; }
 .pub-note::before { content: "· "; color: #999; font-weight: 400; }
 /* Sidebar */
 .sidebar .lead { color: rgba(255,255,255,.85); }
@@ -61,17 +63,18 @@ code, kbd, pre, samp, .highlight pre, .gist .gist-file { font-family: var(--font
 }
 /* Sidebar: anchor the photo and name near the top and scroll if taller than the viewport */
 @media (min-width: 48em) {
-  .sidebar { overflow-y: auto, overscroll-behavior: contain; padding-top: 3rem; }
+  .sidebar { overflow-y: auto; overscroll-behavior: contain; padding-top: 3rem; }
   .sidebar-sticky { position: static; }
+}
 /* Short desktop windows (e.g. MacBook Air): tighten sidebar so links fit without scrolling */
 @media (min-width: 48em) and (max-height: 980px) {
   .sidebar { padding-top: 1.5rem; padding-bottom: 1.5rem; }
   .sidebar-about img { width: clamp(96px, 22vh, 176px); height: clamp(96px, 22vh, 176px); object-fit: cover; margin-bottom: 0.75rem; }
   .sidebar-about .site-title { font-size: 2.4rem; line-height: 1.15; }
   .sidebar .lead { font-size: 1rem; margin-bottom: 0.75rem; }
-  .sidebar-nav-item.active { font-weight: 500; }
   .sidebar-nav { margin-bottom: 0.75rem; }
   .sidebar-nav-item { line-height: 1.5; }
-  .sidebar-links { margin-bottom: 0; }    }
+  .sidebar-links { margin-bottom: 0; }
+}
 
   @media (max-width: 38em) { .pub-year-block { grid-template-columns: 1fr; } }
