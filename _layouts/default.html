@@ -38,6 +38,9 @@
     h4 { font-size: 1rem; }
     h5, h6 { font-size: 0.9rem; }
     .sidebar-about .site-title { color: #fff; margin: 0 0 .5rem; font-size: 3.25rem; line-height: 1.1; letter-spacing: -0.02em; }    .serif-text { font-family: var(--font-serif-text); }
+    .heading-link { color: inherit; text-decoration: none; }
+    .heading-link:hover { text-decoration: none; }
+    .heading-link:hover::after { content: " #"; opacity: 0.4; }
     code, kbd, pre, samp, .highlight pre, .gist .gist-file { font-family: var(--font-mono) !important; }
     @media (max-width: 47.99em) {
       .sidebar-about img { width: 120px; height: 120px; object-fit: cover; margin: 0 auto 1rem; }
@@ -133,6 +136,16 @@
                 },
                 showProcessingMessages: false
             });
+    </script>
+    <script>
+      // Let headers link to themselves.
+      document.querySelectorAll('#main h2[id], #main h3[id]').forEach(h => {
+        const a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.className = 'heading-link';
+        while (h.firstChild) a.appendChild(h.firstChild);
+        h.appendChild(a);
+      });
     </script>
     {% include analytics.html %}
   </body>
