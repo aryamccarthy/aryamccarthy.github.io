@@ -139,7 +139,7 @@
     </script>
     <script>
       // Let headers link to themselves.
-      document.querySelectorAll('#main h2[id], #main h3[id]').forEach(h => {
+      document.querySelectorAll('#main h1[id], #main h2[id], #main h3[id]').forEach(h => {
         const a = document.createElement('a');
         a.href = '#' + h.id;
         a.className = 'heading-link';
