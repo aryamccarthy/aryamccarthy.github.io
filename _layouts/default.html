@@ -58,10 +58,19 @@
     @media (min-width: 100em) {
       html { font-size: 22px; }
     }
-    /* Sidebar: anchor the photo and name near the top instead of the bottom */
+    /* Sidebar: anchor the photo and name near the top and scroll if taller than the viewport */
     @media (min-width: 48em) {
-      .sidebar-sticky { top: 3rem; bottom: auto; }
-    }
+      .sidebar { overflow-y: auto, overscroll-behavior: contain; padding-top: 3rem; }
+      .sidebar-sticky { position: static; }
+    /* Short desktop windows (e.g. MacBook Air): tighten sidebar so links fit without scrolling */
+    @media (min-width: 48em) and (max-height: 980px) {
+      .sidebar { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sidebar-about img { width: clamp(96px, 22vh, 176px); height: clamp(96px, 22vh, 176px); object-fit: cover; margin-bottom: 0.75rem; }
+      .sidebar-about .site-title { font-size: 2.4rem; line-height: 1.15; }
+      .sidebar .lead { font-size: 1rem; margin-bottom: 0.75rem; }
+      .sidebar-nav { margin-bottom: 0.75rem; }
+      .sidebar-nav-item { line-height: 1.5; }
+      .sidebar-links { margin-bottom: 0; }    }
 
       @media (max-width: 38em) { .pub-year-block { grid-template-columns: 1fr; } }    </style>
 
