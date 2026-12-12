@@ -36,6 +36,10 @@ Along the way, I studied at [Stanford University](https://www.stanford.edu) and 
 
 [See all {{ site.data.publications | size }} publications...](publications)
 
+## PageRank
+
+I am on the organizing committee for [NAACL 2027](https://2027.naacl.org).
+
 ## Beauty
 
 ["I can't feel anything but gratitude for every single moment of my stupid little life."](https://web.archive.org/web/20190723152726/http://philhaverstick.com/8-09-02.html) Friends and strangers on trains have shared their tenderness with me. Clinging to scaffolding in bell towers. Sloshing for miles through stormwater drains. Bridge-jumping into the cold night Charles River. Mountainside sunrises in New Mexico. Jumping over filched restaurant candles for Charshanbe Suri. The world keeps rekindling things you didn't know had gone out.
